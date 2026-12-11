@@ -27,6 +27,12 @@ modes, symlink metadata, and immutable Git commits.
 The demo's formatter, credential, and execution scenarios are synthetic fixtures.
 The live site also accepts your own inputs.
 
+![A synthetic update review showing three added indicators, source locations, and report exports](docs/assets/ScopeDelta-Report.png)
+
+[Watch the 27-second screen recording](https://github.com/saiarung27/scopedelta/raw/refs/heads/main/docs/assets/ScopeDelta-Launch.mp4) · [Animated preview](docs/assets/ScopeDelta-Preview.gif)
+
+The recording and screenshot use clearly labeled synthetic inputs.
+
 ## Try it
 
 Open the **[local comparator](https://saiarung27.github.io/scopedelta/)**, choose
@@ -156,6 +162,8 @@ The projects overlap and can complement each other:
 - [Snyk Agent Scan](https://github.com/snyk/agent-scan) discovers and scans agents, MCP servers, and skills.
 - [SkillsGuard](https://github.com/Teycir/SkillsGuard) provides static skill scanning.
 - [skill-lock](https://github.com/gaabsoares/skill-lock) pins source/digests and compares declared permissions.
+- [skills-lock](https://github.com/luisalima/skills-lock) provides manifest-driven, pinned skill installs.
+- [SkilLock](https://github.com/skills-lock/skil-lock) records a static capability surface and reviews drift in CI.
 - [Agent Skills specification](https://agentskills.io/specification) describes instructions and bundled executable scripts.
 
 This is a focused review aid, not a claim that upgrade scanning is a new category.

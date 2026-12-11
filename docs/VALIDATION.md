@@ -1,8 +1,33 @@
-# Initial validation
+# Validation
 
 Run date: December 11, 2026.
 
-## Passed locally
+## v0.2 verification
+
+The v0.2 source passes 74 local tests, including shared Python/JavaScript fixtures,
+exact-byte move and copy handling, namespace classification, old baseline
+compatibility, and reference validation. The original 60 tests remain included.
+
+The browser checks exercise real folder selection and pasted versions, filtering,
+JSON and offline HTML exports, report invalidation after edits, hostile strings,
+namespace references, identical-byte moves, unchanged inputs, and visible
+synthetic-example labeling. Chromium desktop (1440×1000) and mobile (390×844)
+checks recorded zero page/console errors and zero outbound HTTP requests. The
+contexts were offline during comparison and export. These are Chromium viewport
+tests, not independent Safari, Firefox, or physical-device certification.
+
+Actual screenshots and a 26.72-second synthetic screen recording are in
+`docs/assets`. The first v0.2 browser run passed the application checks and
+recording, then failed its media-encoding step because FFmpeg was not installed.
+The workflow now installs that development tool explicitly. The media in the repo
+was encoded from that run's digest-verified browser artifact. Check the latest CI
+run for the final merged source and all six Linux/macOS matrix results.
+
+Three complete public skill subtrees were also compared at immutable commits,
+without executing their source. See [real-update evaluation](REAL_UPDATES.md).
+These cases assess report volume and coverage, not detection accuracy.
+
+## Original v0.1 checks
 
 | Check | Result | Scope |
 | --- | --- | --- |
