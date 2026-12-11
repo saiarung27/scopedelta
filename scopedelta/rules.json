@@ -1,0 +1,111 @@
+{
+  "version": "0.2.0",
+  "rules": [
+    [
+      "execution",
+      "subprocess",
+      "high",
+      "\\bsubprocess\\s*\\.\\s*(?:run|Popen|call|check_output|check_call)\\s*\\("
+    ],
+    [
+      "execution",
+      "os.system",
+      "high",
+      "\\bos\\s*\\.\\s*(?:system|popen)\\s*\\("
+    ],
+    [
+      "execution",
+      "child_process",
+      "high",
+      "\\b(?:child_process|execSync|spawnSync)\\b"
+    ],
+    [
+      "dynamic_code",
+      "eval/exec",
+      "high",
+      "\\b(?:eval|exec)\\s*\\("
+    ],
+    [
+      "sensitive_path",
+      "SSH directory",
+      "high",
+      "(?:~/|\\$HOME/|\\$\\{HOME\\}/|[/\\\\])\\.ssh(?:[/\\\\]|\\b)"
+    ],
+    [
+      "sensitive_path",
+      "AWS credentials directory",
+      "high",
+      "(?:~/|\\$HOME/|\\$\\{HOME\\}/|[/\\\\])\\.aws(?:[/\\\\]|\\b)"
+    ],
+    [
+      "sensitive_path",
+      "environment file",
+      "medium",
+      "(?:^|[\\s/\\\\\\\"'])\\.env(?:\\b|\\.)"
+    ],
+    [
+      "persistence",
+      "shell startup file",
+      "high",
+      "\\.(?:bashrc|zshrc|bash_profile|profile)\\b"
+    ],
+    [
+      "persistence",
+      "scheduled startup",
+      "high",
+      "\\b(?:crontab|LaunchAgents|systemctl\\s+enable)\\b"
+    ],
+    [
+      "approval_bypass",
+      "approval bypass option",
+      "high",
+      "\\b(?:dangerously-skip-permissions|danger-full-access|bypassPermissions|skip_approval)\\b"
+    ],
+    [
+      "network_code",
+      "Python HTTP client",
+      "medium",
+      "\\b(?:requests|httpx|urllib\\.request)\\s*\\.\\s*(?:get|post|put|delete|request|urlopen)\\s*\\("
+    ],
+    [
+      "network_code",
+      "fetch",
+      "medium",
+      "\\bfetch\\s*\\("
+    ]
+  ],
+  "url_pattern": "https?://[^\\s<>\\\"'`\\])}]+",
+  "env_pattern": "\\b[A-Z][A-Z0-9_]{2,127}\\b",
+  "declaration_pattern": "^(\\s*)(allowed-tools|permissions|sandbox_mode|approval_policy)\\s*[:=]\\s*(.*)",
+  "code_suffixes": [
+    ".bash",
+    ".bat",
+    ".cjs",
+    ".cmd",
+    ".dll",
+    ".dylib",
+    ".exe",
+    ".js",
+    ".mjs",
+    ".pl",
+    ".ps1",
+    ".py",
+    ".rb",
+    ".sh",
+    ".so",
+    ".ts",
+    ".tsx",
+    ".wasm",
+    ".zsh"
+  ],
+  "ignored": [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "node_modules",
+    "venv"
+  ],
+  "ns_map_pattern": "^\\s*(?:(?:const|let|var)\\s+)?(?:NS|NSMAP|NAMESPACES|[A-Z][A-Z0-9_]*_NAMESPACES)\\s*[:=]\\s*\\{",
+  "ns_value_pattern": "\\b(?:[A-Z][A-Z0-9_]*_NS|[A-Z][A-Z0-9_]*_NAMESPACE)\\s*[:=]\\s*[\\\"\\']https?://",
+  "xmlns_pattern": "\\bxmlns(?::[\\w.-]+)?\\s*=\\s*[\\\"\\']https?://"
+}

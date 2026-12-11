@@ -30,6 +30,10 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Unit and Git integration tests
         run: python -m unittest discover -s tests -v
+      - name: Reproducible web build
+        run: |
+          python -m dev.build_web
+          git diff --exit-code -- docs/site/index.html
       - name: Source CLI smoke test
         run: python -m scopedelta demo --format json
       - name: Report DOM unit checks
@@ -43,7 +47,7 @@ jobs:
 
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -56,7 +60,13 @@ jobs:
           python -m pip install playwright==1.66.0
           python -m playwright install --with-deps chromium
       - name: Desktop, mobile, CSP, offline, and injection checks
-        run: python -m dev.check_report_browser
+        run: |
+          python -m dev.check_report_browser
+          python -m dev.check_web_browser
+      - name: Encode launch video and preview
+        run: |
+          ffmpeg -y -i build/browser-evidence/ScopeDelta-Launch.webm -c:v libx264 -pix_fmt yuv420p -movflags +faststart -an build/browser-evidence/ScopeDelta-Launch.mp4
+          ffmpeg -y -i build/browser-evidence/ScopeDelta-Launch.webm -vf "fps=5,scale=800:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse" -loop 0 build/browser-evidence/ScopeDelta-Preview.gif
       - name: Save browser evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

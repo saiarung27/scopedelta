@@ -1,0 +1,69 @@
+{
+  "repository": "https://github.com/anthropics/skills",
+  "before_commit": "ef740771ac901e03fbca3ce4e1c453a96010f30a",
+  "after_commit": "4e6907a33c3c0c9ce7c1836980546aaba78a34b5",
+  "source_execution": false,
+  "scope": "All files in each selected skill subtree at the two immutable commits. Counts describe review volume; they are not vulnerability counts, accuracy, or a safety verdict.",
+  "results": [
+    {
+      "skill": "pdf",
+      "before_files": 12,
+      "after_files": 12,
+      "verdict": "REVIEW_REQUIRED",
+      "changed_files": 11,
+      "identical_byte_moves": 0,
+      "added_indicators": 1,
+      "removed_indicators": 3,
+      "namespace_reference_changes": 0,
+      "issues": []
+    },
+    {
+      "skill": "docx",
+      "before_files": 59,
+      "after_files": 61,
+      "verdict": "REVIEW_REQUIRED",
+      "changed_files": 71,
+      "identical_byte_moves": 40,
+      "added_indicators": 24,
+      "removed_indicators": 10,
+      "namespace_reference_changes": 13,
+      "issues": []
+    },
+    {
+      "skill": "xlsx",
+      "before_files": 3,
+      "after_files": 54,
+      "verdict": "REVIEW_REQUIRED",
+      "changed_files": 54,
+      "identical_byte_moves": 0,
+      "added_indicators": 69,
+      "removed_indicators": 1,
+      "namespace_reference_changes": 90,
+      "issues": []
+    }
+  ],
+  "reference_engine": {
+    "version": "0.1.0",
+    "commit": "073b2df66a3b650dcf398b1c0ff2c0e1afd4ed53",
+    "results": [
+      {
+        "skill": "pdf",
+        "changed_files": 11,
+        "added_indicators": 1,
+        "issues": []
+      },
+      {
+        "skill": "docx",
+        "changed_files": 111,
+        "added_indicators": 118,
+        "issues": []
+      },
+      {
+        "skill": "xlsx",
+        "changed_files": 54,
+        "added_indicators": 115,
+        "issues": []
+      }
+    ]
+  }
+}

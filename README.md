@@ -11,15 +11,28 @@ line locations.
 
 Offline CLI · zero runtime dependencies · self-contained HTML reports · MIT
 
-**Status: public alpha, v0.1.0.** Linux and macOS; Python 3.11+. The core is a
+**Status: public alpha, v0.2.0.** Linux and macOS; Python 3.11+. The core is a
 static review aid. A quiet report does not prove safety.
+
+**[Compare your own skill versions in the browser](https://saiarung27.github.io/scopedelta/)**
+
+Choose two local folders, or paste two `SKILL.md` versions. Comparison runs on
+your device. Download JSON or a self-contained HTML report without uploading
+source code. The browser covers selected file bytes; use the CLI for executable
+modes, symlink metadata, and immutable Git commits.
 
 [Releases and downloadable demo](https://github.com/saiarung27/scopedelta/releases)
 · [Validation](docs/VALIDATION.md) · [Security and limits](SECURITY.md)
 
 The demo's formatter, credential, and execution scenarios are synthetic fixtures.
+The live site also accepts your own inputs.
 
 ## Try it
+
+Open the **[local comparator](https://saiarung27.github.io/scopedelta/)**, choose
+“Paste versions” or “Choose folders,” and compare an update you are reviewing.
+No account, setup, or API key is needed.
+
 
 Clone the public repository and run the demo. The source CLI needs no installation
 or third-party Python dependencies:
@@ -107,9 +120,29 @@ CLI usage errors also exit 2.
 
 An indicator's priority helps order review. It is not a malware verdict or a
 probability. Indicators are deduplicated per file by kind and value; moving the
-same text to a new line does not create a new indicator. Moving it to a new file
-does. Changing a URL path on the same host remains a file change, even when it
+same text to a new line does not create a new indicator. Exact-byte moves
+between removed and added paths are paired deterministically and listed as
+renames without repeating unchanged indicators. Path changes can change behavior
+and still require review. Copies and edited moves remain additions. Changing a URL path on the same host remains a file change, even when it
 does not add a host indicator.
+
+## Tested on real public updates
+
+We compared all files in three `anthropics/skills` subtrees at two pinned commits.
+No skill code was executed. Namespace declarations such as WordprocessingML URIs
+are identifiers; v0.2 lists recognized explicit declarations separately. It also
+pairs identical-byte moves. Both changes reduce repeated review items.
+
+| Skill | Files before / after | v0.1 added indicators | v0.2 added indicators | Identical-byte moves |
+| --- | --- | --- | --- | --- |
+| pdf | 12 / 12 | 1 | 1 | 0 |
+| docx | 59 / 61 | 118 | 24 | 40 |
+| xlsx | 3 / 54 | 115 | 69 | 0 |
+
+All three remain `REVIEW_REQUIRED`, with no coverage gaps in these comparisons.
+These counts measure report volume, **not vulnerabilities or detection accuracy**.
+See [pinned inputs, reproduction, and caveats](docs/REAL_UPDATES.md) and
+[machine-readable results](docs/real_update_evaluation.json).
 
 ## Why another tool?
 
@@ -139,6 +172,9 @@ python3 -m venv ../scopedelta-env
 ../scopedelta-env/bin/scopedelta demo
 ```
 
+Existing v0.1 baselines remain readable. Recreate a baseline only after reviewing
+the same source with v0.2 if you want namespace references recorded separately.
+
 Package installation may fetch Python build tooling. The installed scanner has
 no runtime dependencies and performs no network calls. Do not use a bare
 `pip install scopedelta-review` until an official release and package ownership
@@ -149,19 +185,23 @@ are established.
 ```bash
 python3 -m unittest discover -s tests -v
 node dev/check_report.cjs
+python3 -m dev.build_web
 ```
 
 Tests exercise real temporary Git repositories, baseline drift, file-mode
 changes, symlinks, pipes, size limits, malformed input, output protection, URL
 credential stripping, and HTML escaping. See [validation](docs/VALIDATION.md).
 
-The CI also runs the generated report in Chromium at desktop and mobile viewport
-sizes. To run those development-only checks locally:
+The CI runs both the generated report and the local comparator in Chromium at
+desktop and mobile viewport sizes. The JavaScript and Python engines share rule
+data and are checked against the same fixtures. Browser URL parsing uses the
+WHATWG URL parser; unusual URL forms can differ from the Python CLI's parser. To run those development-only checks locally:
 
 ```bash
 python3 -m pip install playwright==1.66.0
 python3 -m playwright install chromium
 python3 -m dev.check_report_browser
+python3 -m dev.check_web_browser
 ```
 
 See [security and limits](SECURITY.md), [contributing](CONTRIBUTING.md), and the
