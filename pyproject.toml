@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scopedelta-review"
+version = "0.1.0"
+description = "Review what an AI skill update adds, before you trust it."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = []
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: MacOS",
+]
+
+[project.urls]
+Homepage = "https://github.com/saiarung27/scopedelta"
+Repository = "https://github.com/saiarung27/scopedelta"
+Issues = "https://github.com/saiarung27/scopedelta/issues"
+Changelog = "https://github.com/saiarung27/scopedelta/blob/main/CHANGELOG.md"
+
+[project.scripts]
+scopedelta = "scopedelta.cli:main"
+
+[tool.setuptools.package-data]
+scopedelta = ["report.html"]
+
+[tool.setuptools.packages.find]
+include = ["scopedelta*"]

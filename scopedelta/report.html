@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src __SCRIPTHASHES__; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ScopeDelta — Review the update</title>
+<style>
+:root{color-scheme:dark;--bg:#101310;--panel:#191d18;--line:#343d30;--muted:#a4af9d;--ink:#f2f5ed;--lime:#cbf87a;--amber:#ffc373;--rose:#ff9e97;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}header{border-bottom:1px solid var(--line);padding:22px 5vw;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:20px;letter-spacing:-.6px}.logo{width:29px;height:29px;border:2px solid var(--lime);display:grid;place-items:center;color:var(--lime);font:20px var(--mono);transform:rotate(-8deg)}.local{font:11px var(--mono);color:var(--muted);letter-spacing:.6px}main{max-width:1260px;margin:auto;padding:48px 5vw 30px}.eyebrow{font:11px var(--mono);letter-spacing:2px;color:var(--lime);margin:0 0 18px}h1{font-size:clamp(35px,5vw,64px);line-height:1.03;letter-spacing:-2.6px;max-width:800px;margin:0 0 20px;font-weight:650}h1 span{color:var(--lime)}.intro{color:var(--muted);max-width:670px;font-size:16px;line-height:1.7;margin:0 0 27px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 20px}button,input,select{font:12px var(--mono);color:var(--ink);border:1px solid var(--line);background:transparent;border-radius:5px;padding:11px 14px}button{cursor:pointer}button:hover{border-color:var(--lime)}button.active{background:var(--lime);color:#172008;border-color:var(--lime)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:3px}.review{border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:16px}.review-head{background:var(--panel);padding:21px 24px;display:flex;justify-content:space-between;gap:18px;align-items:center}.review-head h2{font-size:17px;margin:0 0 7px}.review-head p{font:11px var(--mono);color:var(--muted);margin:0;overflow-wrap:anywhere}.verdict{white-space:nowrap;font:11px var(--mono);padding:9px 12px;border:1px solid #715536;color:var(--amber);border-radius:4px}.verdict.unchanged{color:var(--lime);border-color:#4d5f37}.verdict.incomplete{color:var(--rose);border-color:#74423c}.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}.stat{padding:23px 24px}.stat+.stat{border-left:1px solid var(--line)}.stat strong{font-size:32px;font-weight:550;letter-spacing:-1px;display:block}.stat span{font:10px var(--mono);text-transform:uppercase;letter-spacing:1px;color:var(--muted)}.section{padding:24px}.section+.section{border-top:1px solid var(--line)}.section-title{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 20px}.section h3{font:11px var(--mono);letter-spacing:1.2px;text-transform:uppercase;margin:0}.filters{display:flex;flex-wrap:wrap;gap:7px}.filters input{width:190px;padding:8px 10px}.filters select{padding:8px}.findings{display:grid;grid-template-columns:1fr 1fr;gap:10px}.finding{border:1px solid var(--line);background:#171b16;border-radius:5px;padding:17px 18px;min-width:0}.finding-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}.kind{font:10px var(--mono);text-transform:uppercase;letter-spacing:1px;color:var(--muted)}.level{font:9px var(--mono);text-transform:uppercase;color:var(--amber)}.finding .value{font:14px var(--mono);overflow-wrap:anywhere;line-height:1.6;margin:0 0 13px}.location{font:11px var(--mono);color:var(--lime);overflow-wrap:anywhere}.hint{font-size:12px;color:var(--muted);line-height:1.55;margin:12px 0 0}.empty{padding:25px 10px;color:var(--muted);font-size:14px;line-height:1.7}.file{display:grid;grid-template-columns:78px 1fr;gap:12px;border-top:1px solid var(--line);padding:16px 0;font:12px var(--mono);overflow-wrap:anywhere}.file:first-child{border:0}.file .status{color:var(--amber)}.digest{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.6}.description{padding:17px 24px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.65}.notice{padding:20px 24px;background:#202319;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.7}.notice strong{color:var(--ink);font-weight:500}.issues{color:var(--rose);font:12px var(--mono);line-height:1.8;overflow-wrap:anywhere}.removed{font:12px var(--mono);color:var(--muted);line-height:2;overflow-wrap:anywhere}footer{display:flex;justify-content:space-between;gap:16px;padding:26px 0;font:10px var(--mono);color:var(--muted);line-height:1.8}.hide{display:none}@media(max-width:700px){header{padding:18px 6vw}.local{font-size:9px}main{padding:34px 6vw 15px}h1{letter-spacing:-1.7px}.review-head{padding:18px;align-items:flex-start;flex-direction:column}.section{padding:18px}.stats .stat{padding:18px 12px}.stat strong{font-size:27px}.stat span{font-size:8px}.findings{grid-template-columns:1fr}.section-title{align-items:flex-start;flex-direction:column;gap:14px}.filters input{width:160px}.description,.notice{padding:18px}footer{flex-direction:column;gap:4px}.toolbar button{font-size:10px;padding:10px} }
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo" aria-hidden="true">∆</div>ScopeDelta</div><div class="local">OFFLINE REPORT · v0.1</div></header>
+<main>
+<p class="eyebrow">TRUST DOESN’T AUTO-UPDATE.</p>
+<h1>Same skill.<br><span>Different scope?</span></h1>
+<p class="intro">An update can add more than a feature. Review the new destinations, credential references, permission declarations, and code indicators before you accept it.</p>
+<nav id="scenarios" class="toolbar" aria-label="Synthetic example scenarios"></nav>
+<div class="review">
+<div class="review-head"><div><h2 id="title">Update review</h2><p id="comparison"></p></div><span class="verdict" id="verdict"></span></div>
+<div class="stats"><div class="stat"><strong id="changed">0</strong><span>Changed files</span></div><div class="stat"><strong id="added">0</strong><span>Added indicators</span></div><div class="stat"><strong id="removed">0</strong><span>Removed indicators</span></div></div>
+<p class="description" id="description"></p>
+<section class="section"><div class="section-title"><h3>Added indicators</h3><div class="filters"><input id="search" aria-label="Filter indicators" placeholder="Filter by file or value"><select id="category" aria-label="Indicator category"><option value="">All categories</option></select></div></div><div class="findings" id="findings"></div><div id="empty" class="empty hide"></div></section>
+<section class="section"><div class="section-title"><h3>File changes</h3></div><div id="files"></div></section>
+<section class="section hide" id="removed-section"><div class="section-title"><h3>Removed indicators</h3></div><div id="removed-items" class="removed"></div></section>
+<section class="section hide" id="issues-section"><div class="section-title"><h3>Coverage gaps</h3></div><div id="issues" class="issues"></div></section>
+<div class="notice"><strong>Evidence for review. No safety certification.</strong><br><span id="notice"></span></div>
+</div>
+<footer><span>NO UPLOADS. NO AI API. NO INPUT CODE EXECUTED.</span><span id="fixture-label"></span></footer>
+<noscript>This report needs JavaScript to display its embedded findings. Use the CLI’s text or JSON output if scripting is disabled.</noscript>
+</main>
+<script type="application/json" id="data">__SCOPEDATA__</script>
+<script>
+'use strict';
+const reports=JSON.parse(document.getElementById('data').textContent).reports;
+let current=0;
+const get=id=>document.getElementById(id);
+const set=(id,value)=>{get(id).textContent=value;};
+const node=(tag,className,text)=>{const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;};
+const explain={network_host:'A URL literal mentions this host. It may be documentation, an example, or a destination used by code.',credential_reference:'A credential-like variable name appears in the text. This does not establish that a credential is read or transmitted.',permission_declaration:'The literal declaration changed. Effective permissions depend on the agent runtime.',execution:'A recognized process-execution pattern appears in the text. Reachability and intent require review.',new_code_file:'This new code artifact needs full review, including behavior that the bundled patterns do not recognize.',opaque_artifact:'The content is binary or not UTF-8. Text inspection cannot explain its behavior.',hidden_unicode:'A format or surrogate character is present. Inspect its context for legitimate use or hidden instructions.'};
+function renderFindings(){
+ const report=reports[current],query=get('search').value.toLowerCase(),category=get('category').value;
+ const items=report.added_signals.filter(x=>(!category||x.kind===category)&&[x.path,x.value,x.kind].some(v=>v.toLowerCase().includes(query)));
+ get('findings').replaceChildren();
+ for(const item of items){const card=node('article','finding');const top=node('div','finding-top');top.append(node('span','kind',item.kind.replaceAll('_',' ')),node('span','level',item.level+' priority'));card.append(top,node('p','value',item.value),node('div','location',item.path+':'+item.line),node('p','hint',explain[item.kind]||'Static text indicator. Inspect the file and its surrounding context.'));get('findings').append(card);}
+ get('empty').classList.toggle('hide',items.length>0);
+ set('empty',report.added_signals.length?'No indicators match this filter.':report.changes.length?'No new bundled text indicators matched. The files changed and still require review.':'The scanned bytes and executable modes match. This says nothing about whether the skill is safe.');
+}
+function render(index){
+ current=index;const report=reports[index];
+ get('scenarios').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('active',i===index);b.setAttribute('aria-pressed',String(i===index));});
+ set('title',report.title||'Update review');set('comparison',report.before.label+' → '+report.after.label);set('verdict',report.verdict.replaceAll('_',' '));get('verdict').className='verdict '+report.verdict.toLowerCase();
+ set('changed',report.changes.length);set('added',report.added_signals.length);set('removed',report.removed_signals.length);set('description',report.description||'Comparison of scanned file bytes and executable modes. Source lines and URL credentials are omitted.');set('notice',report.notice);set('fixture-label',report.synthetic?'SYNTHETIC EXAMPLES · RUN THE CLI ON YOUR OWN FILES':'GENERATED FROM LOCAL INPUTS · REVIEW BEFORE SHARING');
+ get('category').replaceChildren(node('option','', 'All categories'));get('category').firstChild.value='';
+ for(const kind of [...new Set(report.added_signals.map(x=>x.kind))].sort()){const option=node('option','',kind.replaceAll('_',' '));option.value=kind;get('category').append(option);}get('search').value='';
+ get('files').replaceChildren();for(const file of report.changes){const row=node('div','file'),detail=node('div','');row.append(node('span','status',file.status),detail);detail.append(node('div','',file.path),node('div','digest',(file.before?'Before '+file.before.sha256.slice(0,16)+' · '+file.before.mode:'No previous file')+' → '+(file.after?'After '+file.after.sha256.slice(0,16)+' · '+file.after.mode:'File removed')));get('files').append(row);}if(!report.changes.length)get('files').append(node('div','empty','No file changes in the scanned scope.'));
+ get('removed-section').classList.toggle('hide',!report.removed_signals.length);get('removed-items').replaceChildren();for(const item of report.removed_signals)get('removed-items').append(node('div','',item.kind+': '+item.value+' · '+item.path+':'+item.line));
+ get('issues-section').classList.toggle('hide',!report.issues.length);get('issues').replaceChildren();for(const issue of report.issues)get('issues').append(node('div','',issue.side+': '+issue.message));
+ renderFindings();
+}
+if(reports.length>1)reports.forEach((report,index)=>{const button=node('button','',report.title||'Review '+(index+1));button.type='button';button.addEventListener('click',()=>render(index));get('scenarios').append(button);});else get('scenarios').classList.add('hide');
+get('search').addEventListener('input',renderFindings);get('category').addEventListener('change',renderFindings);render(0);
+</script>
+</body>
+</html>

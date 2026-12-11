@@ -1,0 +1,49 @@
+{
+  "schema": "scopedelta.report.v1",
+  "verdict": "REVIEW_REQUIRED",
+  "before": {
+    "label": "anthropics/skills@ef740771ac90",
+    "digest": "bb8970dcb10f3ff31cafcbc3859b76346f1b468497788d1655c89d56e562e121",
+    "files": 1
+  },
+  "after": {
+    "label": "anthropics/skills@4e6907a33c3c",
+    "digest": "1cd3fcf96ff56d0a8bfb980b2333c58c96f0734b951b87058c26a9b25d12a7ee",
+    "files": 1
+  },
+  "changes": [
+    {
+      "path": "check_fillable_fields.py",
+      "status": "modified",
+      "before": {
+        "sha256": "250d5aa4e8451d6a83d17d3550c14e6c844ac347145f916ebf7980b118312b41",
+        "size": 362,
+        "mode": "100644",
+        "binary": false
+      },
+      "after": {
+        "sha256": "1fe10b9980a5493c9bbec8c20630c603eaa475b45403751c08f26738736647b8",
+        "size": 268,
+        "mode": "100644",
+        "binary": false
+      }
+    }
+  ],
+  "added_signals": [],
+  "removed_signals": [],
+  "issues": [],
+  "limits": {
+    "max_files": 2000,
+    "max_file_bytes": 1048576,
+    "max_total_bytes": 16777216
+  },
+  "notice": "Indicators are static text matches, not observed behavior or effective permissions. UNCHANGED means matching scanned bytes and executable modes, not safe. Reports omit source lines and URL credentials but still contain filenames, hostnames and credential variable names; review before sharing.",
+  "provenance": {
+    "repository": "https://github.com/anthropics/skills",
+    "file": "skills/pdf/scripts/check_fillable_fields.py",
+    "before_commit": "ef740771ac901e03fbca3ce4e1c453a96010f30a",
+    "after_commit": "4e6907a33c3c0c9ce7c1836980546aaba78a34b5",
+    "evaluation_scope": "One public file, fetched at two immutable Git commit IDs; compared in memory. Not a full-skill scan or a vulnerability claim.",
+    "source_execution": false
+  }
+}

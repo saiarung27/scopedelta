@@ -1,0 +1,17 @@
+name: Indicator improvement
+description: Suggest a useful text indicator or explain a misleading match.
+body:
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal synthetic example
+      description: Show a matching case and a nearby case that should not match. Do not include real credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: interpretation
+    attributes:
+      label: Why this helps a reviewer
+      description: Explain the evidence and its limits. A text match alone does not prove runtime behavior.
+    validations:
+      required: true
