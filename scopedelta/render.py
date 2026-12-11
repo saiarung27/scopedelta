@@ -14,7 +14,9 @@ def text_report(report):
     for item in report["removed_signals"]:
         lines.append(f"- {item['kind']}: {item['value']} ({item['path']}:{item['line']})")
     for item in report["changes"]:
-        lines.append(f"  {item['status']}: {item['path']}")
+        lines.append(f"  {item['status']}: " + (f"{item['previous_path']} → " if item.get('previous_path') else '') + item['path'])
+    for item in report.get("reference_changes", []):
+        lines.append(f"  [reference {item['status']}] {item['value']} ({item['path']}:{item['line']})")
     for item in report["issues"]:
         lines.append(f"! {item['side']}: {item['message']}")
     lines.extend(["", report["notice"]])

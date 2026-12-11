@@ -9,7 +9,7 @@ import subprocess
 import time
 from pathlib import Path, PurePosixPath
 
-from .signals import indicators
+from .signals import analyze_text
 
 SCHEMA = "scopedelta.snapshot.v1"
 REPORT_SCHEMA = "scopedelta.report.v1"
@@ -41,7 +41,7 @@ def file_record(data, mode):
     except UnicodeError:
         result["binary"] = True
     else:
-        result["signals"] = indicators(text)
+        result["signals"], result["references"] = analyze_text(text)
     return result
 
 
@@ -242,24 +242,45 @@ def snapshot_git(repo, revision, subpath=""):
 
 def compare(before, after):
     files_before, files_after = before["files"], after["files"]
-    changes, added_signals, removed_signals = [], [], []
-    for path in sorted(set(files_before) | set(files_after)):
-        old, new = files_before.get(path), files_after.get(path)
+    changes, added_signals, removed_signals, reference_changes = [], [], [], []
+    # Pair only removed/added paths with identical bytes. This is content
+    # equivalence, not evidence of Git history or equivalent runtime behavior.
+    removed_by_hash = {}
+    for path in sorted(files_before.keys() - files_after.keys()):
+        removed_by_hash.setdefault(files_before[path]['sha256'], []).append(path)
+    moved = {}
+    for path in sorted(files_after.keys() - files_before.keys()):
+        matches = removed_by_hash.get(files_after[path]['sha256'], [])
+        if matches:
+            moved[path] = matches.pop(0)
+    old_paths = set(moved.values())
+    for path in sorted((set(files_before) | set(files_after)) - old_paths):
+        previous = moved.get(path, path)
+        old, new = files_before.get(previous), files_after.get(path)
         if old and new and (old["sha256"], old["mode"]) == (new["sha256"], new["mode"]):
-            continue
-        status = "added" if old is None else "removed" if new is None else "modified"
-        changes.append({"path": clean_label(path), "status": status, "before": {k: old[k] for k in ("sha256", "size", "mode", "binary")} if old else None, "after": {k: new[k] for k in ("sha256", "size", "mode", "binary")} if new else None})
+            if path not in moved:
+                continue
+        status = "renamed" if path in moved else "added" if old is None else "removed" if new is None else "modified"
+        change = {"path": clean_label(path), "status": status, "before": {k: old[k] for k in ("sha256", "size", "mode", "binary")} if old else None, "after": {k: new[k] for k in ("sha256", "size", "mode", "binary")} if new else None}
+        if path in moved:
+            change['previous_path'] = clean_label(previous)
+        changes.append(change)
         old_keys = {(s["kind"], s["value"]): s for s in old["signals"]} if old else {}
         new_keys = {(s["kind"], s["value"]): s for s in new["signals"]} if new else {}
         for key in sorted(new_keys.keys() - old_keys.keys()):
             added_signals.append({"path": clean_label(path), **new_keys[key]})
         for key in sorted(old_keys.keys() - new_keys.keys()):
-            removed_signals.append({"path": clean_label(path), **old_keys[key]})
+            removed_signals.append({"path": clean_label(previous), **old_keys[key]})
+        for side, record, other, reference_path in (("added", new, old, path), ("removed", old, new, previous)):
+            other_refs = {(s['kind'], s['value']) for s in other.get('references', [])} if other else set()
+            for item in record.get('references', []) if record else []:
+                if (item['kind'], item['value']) not in other_refs:
+                    reference_changes.append({"status": side, "path": clean_label(reference_path), **item})
         if new and (not old or old["mode"] != new["mode"]) and new["mode"] == "100755":
             added_signals.append({"path": clean_label(path), "kind": "executable_file", "value": "Executable bit added", "line": 1, "level": "high"})
-        if new and not old and PurePosixPath(path).suffix.lower() in CODE_SUFFIXES:
+        if new and (not old or (path in moved and PurePosixPath(previous).suffix.lower() not in CODE_SUFFIXES)) and PurePosixPath(path).suffix.lower() in CODE_SUFFIXES:
             added_signals.append({"path": clean_label(path), "kind": "new_code_file", "value": "New code artifact; inspect the full file", "line": 1, "level": "medium"})
-        if new and new["binary"]:
+        if new and new["binary"] and (not old or new['sha256'] != old['sha256']):
             added_signals.append({"path": clean_label(path), "kind": "opaque_artifact", "value": "Changed binary or non-UTF-8 content; not semantically inspected", "line": 1, "level": "high"})
     issues = [{"side": side, "message": item} for side, snapshot in (("before", before), ("after", after)) for item in snapshot["issues"]]
     # Any excluded material prevents an exhaustive comparison, including excluded code.
@@ -267,7 +288,7 @@ def compare(before, after):
         if snapshot["excluded"]:
             issues.append({"side": side, "message": f"Excluded {len(snapshot['excluded'])} paths; content was not inspected"})
     verdict = "INCOMPLETE" if issues else "REVIEW_REQUIRED" if changes else "UNCHANGED"
-    return {"schema": REPORT_SCHEMA, "verdict": verdict, "before": {"label": before["label"], "digest": before["digest"], "files": len(files_before)}, "after": {"label": after["label"], "digest": after["digest"], "files": len(files_after)}, "changes": changes, "added_signals": added_signals, "removed_signals": removed_signals, "issues": issues, "limits": {"max_files": MAX_FILES, "max_file_bytes": MAX_FILE_BYTES, "max_total_bytes": MAX_TOTAL_BYTES}, "notice": "Indicators are static text matches, not observed behavior or effective permissions. UNCHANGED means matching scanned bytes and executable modes, not safe. Reports omit source lines and URL credentials but still contain filenames, hostnames and credential variable names; review before sharing."}
+    return {"schema": REPORT_SCHEMA, "scope": "file-bytes-and-modes", "verdict": verdict, "before": {"label": before["label"], "digest": before["digest"], "files": len(files_before)}, "after": {"label": after["label"], "digest": after["digest"], "files": len(files_after)}, "changes": changes, "added_signals": added_signals, "removed_signals": removed_signals, "reference_changes": reference_changes, "issues": issues, "limits": {"max_files": MAX_FILES, "max_file_bytes": MAX_FILE_BYTES, "max_total_bytes": MAX_TOTAL_BYTES}, "notice": "Indicators are static text matches, not observed behavior or effective permissions. UNCHANGED means matching scanned paths, bytes and executable modes, not safe. Identical-byte moves still require review: path changes can change behavior. Explicit namespace URI references are listed separately. Reports omit source lines and URL credentials but still contain filenames, hostnames and credential variable names; review before sharing."}
 
 
 def load_snapshot(path):
@@ -308,6 +329,11 @@ def load_snapshot(path):
             for item in record["signals"]:
                 if not isinstance(item, dict) or not all(isinstance(item.get(k), str) for k in ("kind", "value", "level")) or type(item.get("line")) is not int or item["line"] < 1 or item["level"] not in {"medium", "high"}:
                     raise ValueError("Invalid baseline indicator")
+            if not isinstance(record.get('references', []), list):
+                raise ValueError('Invalid baseline references')
+            for item in record.get('references', []):
+                if not isinstance(item, dict) or item.get('kind') != 'namespace_reference' or not isinstance(item.get('value'), str) or item.get('level') != 'info' or type(item.get('line')) is not int or item['line'] < 1:
+                    raise ValueError('Invalid baseline reference')
         if snapshot_digest(value["files"]) != value.get("digest"):
             raise ValueError("Baseline content digest mismatch")
         # Text imported from a baseline must be terminal-safe too.
@@ -315,7 +341,7 @@ def load_snapshot(path):
         value["issues"] = [clean_label(x) for x in value["issues"]]
         value["excluded"] = [clean_label(x) for x in value["excluded"]]
         for record in value["files"].values():
-            for item in record["signals"]:
+            for item in record["signals"] + record.get('references', []):
                 for field in ("kind", "value"):
                     item[field] = clean_label(item[field])
         return value

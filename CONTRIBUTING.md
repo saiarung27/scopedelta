@@ -11,7 +11,8 @@ and deterministic. Do not add runtime execution of inspected content.
 
 Run `python3 -m unittest discover -s tests -v` and `node dev/check_report.cjs`
 before submitting a change. For report changes, also run
-`python3 -m dev.check_report_browser` after installing the development-only
+`python3 -m dev.build_web`, `python3 -m dev.check_report_browser`, and
+`python3 -m dev.check_web_browser` after installing the development-only
 Playwright dependency and Chromium as described in the README.
 
 Planned first issues:

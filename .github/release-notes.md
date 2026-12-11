@@ -1,13 +1,12 @@
-ScopeDelta's first public alpha: review what an AI skill update adds before you trust it.
+ScopeDelta v0.2.0 adds real local inputs to the public website.
 
-- Offline comparisons of directories or immutable local Git commits.
-- Added hosts, credential references, execution patterns, declaration fingerprints, and file changes with source locations.
-- Reviewed baselines and drift checks.
-- Text, JSON, and self-contained HTML output.
-- Five clearly labeled synthetic demos, with an unchanged case.
+- Compare two folders or paste two SKILL.md versions in your browser.
+- Download JSON and self-contained offline HTML reports. No uploads, accounts, model calls, or input-code execution.
+- Pair exact-byte moves without repeating every unchanged indicator; path changes still require review.
+- Separate recognized XML namespace URI declarations from network-host indicators.
+- Shared rule data and cross-engine regression fixtures.
+- Historical full-subtree checks on three pinned public skill updates, with reproducible results.
 
-Download `ScopeDelta_Demo.html` and open it in your browser to try the report without installation. The wheel and source archive include the CLI. `SHA256SUMS` records the asset digests.
+Try it: https://saiarung27.github.io/scopedelta/
 
-The release workflow requires the Linux/macOS Python test matrix and desktop/mobile Chromium checks to pass before publication. No runtime dependencies, account, AI API, or telemetry.
-
-This is a static review aid. Indicators are text matches, not observed behavior or effective permissions; unchanged input is not a safety certificate. Directory scanning currently requires Linux or macOS. See the README and SECURITY.md for limits.
+Browser coverage is selected file bytes only. Use the Python CLI on Linux/macOS for executable modes, symlink checks, and Git commit objects. This is an alpha static review aid, not a safety verdict. Read SECURITY.md and docs/REAL_UPDATES.md for scope and limits.

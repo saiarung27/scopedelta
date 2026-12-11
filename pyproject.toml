@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scopedelta-review"
-version = "0.1.0"
+version = "0.2.0"
 description = "Review what an AI skill update adds, before you trust it."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -28,7 +28,7 @@ Changelog = "https://github.com/saiarung27/scopedelta/blob/main/CHANGELOG.md"
 scopedelta = "scopedelta.cli:main"
 
 [tool.setuptools.package-data]
-scopedelta = ["report.html"]
+scopedelta = ["report.html", "rules.json"]
 
 [tool.setuptools.packages.find]
 include = ["scopedelta*"]

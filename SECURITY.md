@@ -56,3 +56,23 @@ suspected security vulnerability, use GitHub's private reporting option when it
 is available on the Security tab. If it is unavailable, open an issue requesting
 a private reporting channel without including exploit details or secrets.
 Do not post a live credential or private skill contents in a public issue.
+
+## Browser-local comparator (v0.2)
+
+The public page accepts selected file bytes or two pasted SKILL.md versions. It
+uses no analytics, model API, network fetch, or persistent browser storage. A
+restrictive CSP blocks connection requests. Inputs remain in page memory until
+reload. GitHub Pages serves the initial document and handles that request.
+External links navigate to GitHub when clicked.
+
+Browser selection cannot establish executable bits, symlink metadata, empty
+directories, or unselected files. UNCHANGED covers matching selected paths and
+bytes only. Folder roots are removed before comparing relative paths. The
+Python CLI provides the fuller filesystem/Git mode checks described above.
+Browser URL normalization uses WHATWG URL parsing; Python uses urllib and IDNA.
+Some unusual URL forms may produce different manual-review items. Both omit URL
+userinfo, path, query, and fragment.
+
+Recognized explicit namespace URI declarations are retained as references, not
+discarded. Identical-byte moves are deterministic content pairings, not proof
+of history or behavioral equivalence. All such changes still require review.

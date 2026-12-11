@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0
+
+- Browser-local folder and pasted-version comparison with JSON and offline HTML exports.
+- Identical-byte move pairing, preserving review requirements and mode-change indicators.
+- Separate namespace references from recognized explicit XML namespace declarations.
+- Shared Python/JavaScript rule fixtures, desktop/mobile input and export tests, and a recorded synthetic demo.
+- Reproducible checks on three pinned public skill subtrees.
+- Publish GitHub Pages automatically after successful verification on main.
+
+
 ## 0.1.0 — 2026-12-11
 
 First public alpha of ScopeDelta.
