@@ -6,7 +6,7 @@ Run date: December 11, 2026.
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| Python unit and Git integration tests | 58 passed | Python 3.12.16 on Linux; real temporary Git repositories, CLI flows, bounded input, baseline checks, symlinks, output protection, HTML escaping, and hostile text cases. |
+| Python unit and Git integration tests | 60 passed | Python 3.12.16 on Linux; real temporary Git repositories, CLI flows, bounded input, baseline checks, symlinks, output protection, HTML escaping, terminal-control rejection, and hostile text cases. |
 | Generated JavaScript syntax | Passed | Node.js 24.24.0 syntax check of the actual generated report script. |
 | Report DOM unit harness | Passed | Scenario selection, text filter, category filter, empty states, and verdict updates using a minimal simulated DOM. This is not a browser rendering test. |
 | Wheel build | Passed | Local wheel built without network access or runtime dependencies. |

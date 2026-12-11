@@ -44,6 +44,9 @@ def indicators(text):
                 parsed = urlsplit(match.group().rstrip(".,;:"))
                 host = parsed.hostname
                 if host:
+                    if any(unicodedata.category(char) in {"Cc", "Cf", "Cs"} for char in host):
+                        add("unparsed_url", "URL requires manual review", "medium")
+                        continue
                     # Do not export userinfo, ports, URL paths, queries, or fragments.
                     host = host.encode("idna").decode("ascii").lower()
                     add("network_host", host, "medium")

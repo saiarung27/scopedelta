@@ -15,6 +15,13 @@ class IndicatorTests(unittest.TestCase):
         self.assertEqual(self.keys('https://bücher.example/a'), {("network_host", "xn--bcher-kva.example")})
         self.assertEqual(self.keys('https://example.com/a'), self.keys('https://example.com/b?secret=one'))
 
+    def test_url_controls_are_not_exported_as_hostnames(self):
+        for value in ("https://bad\x1bc.example", "https://bad\x07.example"):
+            found = indicators(value)
+            self.assertEqual(found[0]["kind"], "unparsed_url")
+            self.assertNotIn("\x1b", str(found))
+            self.assertNotIn("\x07", str(found))
+
     def test_credential_names_only(self):
         found = indicators('GITHUB_TOKEN="never-export-this-value"\nSTRIPE_SECRET_KEY="also-private"')
         self.assertEqual({x["value"] for x in found}, {"GITHUB_TOKEN", "STRIPE_SECRET_KEY"})

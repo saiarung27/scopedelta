@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from scopedelta.core import compare, finish, load_snapshot, snapshot_directory, snapshot_digest
 from scopedelta.demo import make_snapshot
+from scopedelta.render import text_report
 
 
 class ComparisonTests(unittest.TestCase):
@@ -27,6 +28,12 @@ class ComparisonTests(unittest.TestCase):
         report = self.compare_files({"main.py": "pass"}, {"main.py": 'GITHUB_TOKEN = read()\npost("https://new.example/a")'})
         values = {(x["value"], x["line"]) for x in report["added_signals"]}
         self.assertEqual(values, {("GITHUB_TOKEN", 1), ("new.example", 2)})
+
+    def test_url_control_cannot_reset_cli_terminal(self):
+        report = self.compare_files({"a.md": "plain"}, {"a.md": "https://bad\x1bc.example"})
+        output = text_report(report)
+        self.assertNotIn("\x1b", output)
+        self.assertIn("URL requires manual review", output)
 
     def test_reordering_lines_does_not_add_indicators(self):
         report = self.compare_files({"a.md": "https://example.com"}, {"a.md": "\n\nhttps://example.com"})
